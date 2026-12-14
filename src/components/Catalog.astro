@@ -81,7 +81,9 @@ const { t, root } = c;
     {category.image === null && (
       <div class="software">
         {brands
-          .filter((b) => b.url && !products.some((x) => x.website === b.url))
+          .filter(
+            (b) => b.software && !products.some((x) => x.website === b.url),
+          )
           .map((b) => (
             <a href={b.url} target="_blank" rel="noopener noreferrer">
               {b.name} ↗

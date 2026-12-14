@@ -23,20 +23,32 @@ const { c, scroll } = Astro.props;
   <div class="track">
     {(scroll ? [false, true] : [false]).map((duplicate) => (
       <div class="group" aria-hidden={duplicate || undefined}>
-        {brands.map((b) =>
-          b.url ? (
-            <a
-              href={b.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabindex={duplicate ? -1 : undefined}
+        {brands.map((b) => (
+          <a
+            class="brand-link"
+            href={b.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabindex={duplicate ? -1 : undefined}
+          >
+            <span
+              class:list={[
+                'brand-lockup',
+                { dark: b.dark, wordmark: b.wordmark },
+              ]}
             >
-              {b.name} ↗
-            </a>
-          ) : (
-            <span>{b.name}</span>
-          ),
-        )}
+              <img
+                src={import.meta.env.BASE_URL + 'images/brands/' + b.logo}
+                alt={b.wordmark ? b.name : ''}
+                width={b.width}
+                height={b.height}
+                loading="lazy"
+              />
+              {!b.wordmark && b.name}
+            </span>
+            {!scroll && <span aria-hidden="true">↗</span>}
+          </a>
+        ))}
       </div>
     ))}
   </div>
@@ -55,3 +67,48 @@ const { c, scroll } = Astro.props;
     };
   }
 </script>
+<style>
+  .brand-link,
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-link {
+    justify-content: space-between;
+    min-height: 60px;
+  }
+  .brand-lockup {
+    white-space: nowrap;
+    font-size: clamp(17px, 1.45vw, 22px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    height: 58px;
+  }
+  .brand-lockup img {
+    width: auto;
+    height: 36px;
+    object-fit: contain;
+  }
+  .brand-lockup.dark {
+    padding: 4px 16px 4px 10px;
+    background: var(--night);
+    color: var(--paper);
+    border-radius: 4px;
+  }
+  .dark img {
+    height: 46px;
+  }
+  .wordmark img {
+    height: 46px;
+  }
+  .wordmark.dark {
+    padding: 4px 12px;
+  }
+  .brand-link:focus-visible {
+    outline-offset: -2px;
+  }
+  .static .brand-link:hover {
+    border-color: var(--red);
+  }
+</style>

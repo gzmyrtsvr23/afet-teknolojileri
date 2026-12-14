@@ -182,7 +182,7 @@
 .brandline {
   overflow: hidden;
 }
-.track,
+.ticker .track,
 .ticker .group {
   display: flex;
   width: max-content;
