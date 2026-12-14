@@ -1,0 +1,143 @@
+---
+import { address, map, email, type Copy } from '../data/site';
+import type { Product } from '../data/products';
+interface Props {
+  c: Copy;
+  products: Product[];
+}
+const { c, products } = Astro.props;
+const { t } = c;
+---
+
+<div class="split contact">
+  <div>
+    <p>{address}</p>
+    <a href={map} target="_blank" rel="noopener noreferrer">
+      {t('Haritada görüntüle', 'View on map')} ↗
+    </a>
+    <p>
+      <a href={'mailto:' + email}>{email}</a>
+    </p>
+  </div>
+  <form
+    id="aft-inquiry"
+    data-to={email}
+    data-title={c.quote}
+    data-invalid={t(
+      'Lütfen bu alanı kontrol edin.',
+      'Please check this field.',
+    )}
+  >
+    {(
+      [
+        ['name', t('Ad soyad', 'Full name'), 'text', 'name'],
+        ['company', t('Firma adı', 'Company'), 'text', 'organization'],
+        ['email', t('E-posta', 'Email'), 'email', 'email'],
+        ['phone', t('Telefon', 'Phone'), 'tel', 'tel'],
+      ] as const
+    ).map(([name, title, type, auto]) => (
+      <label>
+        {title}
+        {['name', 'email'].includes(name) ? ' *' : ''}
+        <input
+          name={name}
+          type={type}
+          autocomplete={auto}
+          required={['name', 'email'].includes(name)}
+          maxlength={name === 'phone' ? 32 : 150}
+          minlength="2"
+        />
+      </label>
+    ))}
+    <label>
+      {t('Kategori veya ürün', 'Category or product')}
+      <select name="subject">
+        <option value="">—</option>
+        {[...c.cats, ...products].map((x) => (
+          <option value={x.name} data-path={x.path}>
+            {x.name}
+          </option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t('Mesaj', 'Message')} *
+      <textarea
+        name="message"
+        minlength="5"
+        maxlength="3000"
+        required
+        rows="5"
+      ></textarea>
+    </label>
+    <p>
+      {t(
+        'Taslağı e-posta uygulamanızda kontrol edip gönderin. Uygulama açılmazsa metni kopyalayıp yukarıdaki adrese iletebilirsiniz.',
+        'Review and send the draft in your email app. If it does not open, copy the text and email it to the address above.',
+      )}
+    </p>
+    <button class="action" disabled>
+      {t('Teklif Taslağı Hazırla', 'Prepare request')}
+    </button>
+    <div id="draft" hidden>
+      <label>
+        {t('E-posta taslağı', 'Email draft')}
+        <textarea readonly rows="8"></textarea>
+      </label>
+      <a class="action">{t('E-posta Uygulamasını Aç', 'Open email app')}</a>
+    </div>
+  </form>
+</div>
+<script>
+  const form = document.querySelector('form')!;
+  const select = form.querySelector('select')!;
+  const path = new URLSearchParams(location.search).get('product');
+  const selected = Array.from(select.options).find(
+    (o) => o.dataset.path === path,
+  );
+  if (selected) select.value = selected.value;
+  const draft = document.getElementById('draft')!;
+  form.querySelector('button')!.disabled = false;
+  form.oninput = () => {
+    draft.hidden = true;
+  };
+  for (const el of form.querySelectorAll('input,textarea')) {
+    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+      el.oninvalid = () => el.setCustomValidity(form.dataset.invalid!);
+      el.oninput = () => el.setCustomValidity('');
+    }
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const fields = Array.from(
+      form.querySelectorAll<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >('[name]'),
+    );
+    const text = fields
+      .filter((field) => field.value.trim())
+      .map((field) => {
+        const label =
+          field
+            .closest('label')
+            ?.firstChild?.textContent?.replace('*', '')
+            .trim() || field.name;
+        return label + ' — ' + field.value.trim();
+      })
+      .join('\r\n');
+    const subject = [form.dataset.title, select.value]
+      .filter(Boolean)
+      .join(' — ');
+    draft.querySelector('textarea')!.value = text;
+    const link = draft.querySelector('a')!;
+    link.href =
+      'mailto:' +
+      form.dataset.to +
+      '?subject=' +
+      encodeURIComponent(subject) +
+      '&body=' +
+      encodeURIComponent(text);
+    draft.hidden = false;
+    link.focus();
+  };
+</script>

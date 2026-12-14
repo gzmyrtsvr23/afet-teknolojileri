@@ -1,0 +1,107 @@
+---
+import type { Copy } from '../data/site';
+import { pdf, brands } from '../data/site';
+import type { Product } from '../data/products';
+import Photo from './Photo.astro';
+import Gallery from './Gallery.astro';
+import Button from './Button.astro';
+interface Props {
+  c: Copy;
+  category: Copy['cats'][number];
+  products: Product[];
+  product?: Product;
+}
+const { c, category, products, product: p } = Astro.props;
+const { t, root } = c;
+---
+
+{p ? (
+  <>
+    <div class="split detail">
+      {p.website ? (
+        <a
+          class="siteLink"
+          href={p.website}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {p.name} ↗
+        </a>
+      ) : (
+        <Gallery
+          product
+          items={p.images}
+          alts={p.images.map(
+            (_, i) => p.name + ' — ' + t('görsel ', 'view ') + (i + 1),
+          )}
+          en={root !== import.meta.env.BASE_URL}
+        />
+      )}
+      <div>
+        <h1>{p.name}</h1>
+        <p>{p.desc}</p>
+        {p.detail && <p>{p.detail}</p>}
+        <Button
+          href={
+            root +
+            'iletisim/?product=' +
+            encodeURIComponent(p.path) +
+            '#aft-inquiry'
+          }
+        >
+          {c.quote}
+        </Button>
+        {p.page > 0 && (
+          <p>
+            <a class="link" href={pdf + '#page=' + p.page}>
+              {c.catalog} ↗
+            </a>
+          </p>
+        )}
+      </div>
+    </div>
+    {p.page > 0 && (
+      <table>
+        <caption>{t('Teknik Özellikler', 'Specifications')}</caption>
+        <tbody>
+          {Object.entries(p.specs).map(([label, value]) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </>
+) : (
+  <>
+    <h1>{category.name}</h1>
+    <p class="lead">{category.desc}</p>
+    {category.image === null && (
+      <div class="software">
+        {brands
+          .filter((b) => b.url && !products.some((x) => x.website === b.url))
+          .map((b) => (
+            <a href={b.url} target="_blank" rel="noopener noreferrer">
+              {b.name} ↗
+            </a>
+          ))}
+      </div>
+    )}
+    <div class="cards">
+      {products
+        .filter((x) => x.category.path === category.path)
+        .map((x) => (
+          <a href={root + x.path}>
+            {x.images.length > 0 && (
+              <Photo small id={x.images[0]} alt={x.name} />
+            )}
+            <h2>{x.name}</h2>
+            <p>{x.desc}</p>
+            <b>{t('Ürünü İncele', 'View product')} →</b>
+          </a>
+        ))}
+    </div>
+  </>
+)}

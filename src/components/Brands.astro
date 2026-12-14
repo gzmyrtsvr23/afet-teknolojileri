@@ -1,0 +1,57 @@
+---
+import { brands, type Copy } from '../data/site';
+interface Props {
+  c: Copy;
+  scroll?: boolean;
+}
+const { c, scroll } = Astro.props;
+---
+
+{scroll && (
+  <div class="row">
+    <h2>{c.brands}</h2>
+    <button
+      id="pause"
+      aria-pressed="false"
+      aria-label={c.t('Marka akışını duraklat', 'Pause brand animation')}
+    >
+      Ⅱ
+    </button>
+  </div>
+)}
+<div class={scroll ? 'ticker' : 'static'}>
+  <div class="track">
+    {(scroll ? [false, true] : [false]).map((duplicate) => (
+      <div class="group" aria-hidden={duplicate || undefined}>
+        {brands.map((b) =>
+          b.url ? (
+            <a
+              href={b.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex={duplicate ? -1 : undefined}
+            >
+              {b.name} ↗
+            </a>
+          ) : (
+            <span>{b.name}</span>
+          ),
+        )}
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  const pause = document.getElementById('pause');
+  const ticker = document.querySelector<HTMLElement>('.ticker');
+  if (pause && ticker) {
+    new IntersectionObserver(([e]) =>
+      ticker.classList.toggle('visible', e.isIntersecting),
+    ).observe(ticker);
+    pause.onclick = () => {
+      const stopped = ticker.classList.toggle('paused');
+      pause.ariaPressed = String(stopped);
+      pause.textContent = stopped ? '▶' : 'Ⅱ';
+    };
+  }
+</script>

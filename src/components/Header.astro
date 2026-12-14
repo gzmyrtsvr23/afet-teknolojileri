@@ -1,0 +1,105 @@
+---
+import Logo from './Logo.astro';
+import type { Copy } from '../data/site';
+interface Props {
+  c: Copy;
+  path: string;
+}
+const { c, path } = Astro.props;
+---
+
+<header>
+  <div class="wrap bar">
+    <Logo root={c.root} />
+    <button
+      class="hamb"
+      aria-expanded="false"
+      aria-controls="navigation"
+      aria-label={c.t('Menü', 'Menu')}
+    >
+      <span></span>
+    </button>
+    <nav id="navigation" aria-label={c.t('Ana menü', 'Main menu')}>
+      <a href={c.root + 'kurumsal/'}>{c.company}</a>
+      <div class="drop">
+        <button aria-expanded="false" aria-controls="sub">
+          {c.categories}
+          <i></i>
+        </button>
+        <div id="sub" hidden>
+          {c.cats.map((x) => (
+            <a href={c.root + x.path}>{x.name}</a>
+          ))}
+        </div>
+      </div>
+      <a href={c.root + 'markalar/'}>{c.brands}</a>
+      <a href={c.root + 'iletisim/'}>{c.contact}</a>
+      <div class="langs">
+        {['tr', 'en'].map((l) => (
+          <a
+            lang={l}
+            href={import.meta.env.BASE_URL + (l === 'en' ? 'en/' : '') + path}
+            aria-current={l === c.t('tr', 'en') ? 'page' : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.hamb')!;
+  const nav = document.querySelector('nav')!;
+  const drop = nav.querySelector('.drop')!;
+  const trigger = drop.querySelector('button')!;
+  const sub = document.getElementById('sub')!;
+  const mobile = matchMedia('(max-width: 850px)');
+  function toggle(open: boolean) {
+    trigger.ariaExpanded = String(open);
+    sub.hidden = !open;
+  }
+  function expand(open: boolean) {
+    menu.ariaExpanded = String(open);
+    document.body.classList.toggle('open', open);
+    toggle(false);
+  }
+  menu.onclick = () => expand(menu.ariaExpanded !== 'true');
+  trigger.onclick = (e) =>
+    toggle(
+      (e.detail > 0 &&
+        !mobile.matches &&
+        matchMedia('(hover:hover)').matches) ||
+        sub.hidden,
+    );
+  drop.addEventListener('mouseenter', () => {
+    if (!mobile.matches) toggle(true);
+  });
+  drop.addEventListener('mouseleave', () => {
+    if (!mobile.matches) toggle(false);
+  });
+  drop.addEventListener('focusout', (e) => {
+    if (!drop.contains((e as FocusEvent).relatedTarget as Node)) toggle(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!sub.hidden) {
+        toggle(false);
+        trigger.focus();
+      } else if (mobile.matches) {
+        expand(false);
+        menu.focus();
+      }
+    }
+  });
+  document.addEventListener('focusin', (e) => {
+    if (!(e.target as Element).closest('header')) expand(false);
+  });
+  nav.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) expand(false);
+  });
+  mobile.onchange = () => expand(false);
+  window.addEventListener('pageshow', () => expand(false));
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('.langs a'))
+    a.search = location.search;
+</script>

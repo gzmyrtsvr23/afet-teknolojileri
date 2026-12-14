@@ -1,0 +1,104 @@
+---
+import Gallery from './Gallery.astro';
+import Brands from './Brands.astro';
+import Button from './Button.astro';
+import Photo from './Photo.astro';
+import { address, email, type Copy } from '../data/site';
+interface Props {
+  c: Copy;
+}
+const { c } = Astro.props;
+const { t, root } = c;
+const hero: { desktop: string; mobile: string } = { desktop: '', mobile: '' };
+---
+
+<section class="hero">
+  {hero.desktop && (
+    <picture>
+      {hero.mobile && (
+        <source
+          media="(max-width: 768px)"
+          srcset={import.meta.env.BASE_URL + hero.mobile.replace(/^\//, '')}
+        />
+      )}
+      <img
+        src={import.meta.env.BASE_URL + hero.desktop.replace(/^\//, '')}
+        alt=""
+        fetchpriority="high"
+        width="1920"
+        height="800"
+      />
+    </picture>
+  )}
+  <div class="wrap">
+    <h1>
+      {t('Saha ve Operasyonlar İçin', 'For Field Operations')}
+      <span>
+        {t('Bütünleşik Teknoloji Çözümleri', 'Integrated Technology Solutions')}
+      </span>
+    </h1>
+    <p>{c.hero}</p>
+    <Button href="#kategoriler">
+      {t('Kategorileri Keşfet', 'Explore categories')}
+    </Button>
+  </div>
+</section>
+<div class="wrap">
+  <section class="split about">
+    <div>
+      <h2>{c.about}</h2>
+      <p>{c.intro}</p>
+      <p>
+        {t(
+          'Saha ekiplerinin enerjiye erişimini kolaylaştırıyor, işletmelerin dijital iş süreçlerini destekliyoruz.',
+          'We help field teams access power and support businesses in managing digital workflows.',
+        )}
+      </p>
+      <Button link href={root + 'kurumsal/'}>
+        {t('Bizi Tanıyın', 'Get to know us')}
+      </Button>
+    </div>
+    <Gallery
+      items={[22, 19, 20, 21]}
+      alts={c.production}
+      en={root !== import.meta.env.BASE_URL}
+    />
+  </section>
+  <section id="kategoriler">
+    <h2>{t('Kategorilerimiz', 'Our categories')}</h2>
+    <div class="panels">
+      {c.cats.map((x) => (
+        <a href={root + x.path}>
+          {x.image !== null ? (
+            <Photo small id={x.image} alt={x.sub} />
+          ) : (
+            <svg
+              class="code"
+              viewBox="0 0 200 100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              aria-hidden="true"
+            >
+              <path d="M66 19L27 50l39 31m68-62 39 31-39 31M115 6 85 94" />
+            </svg>
+          )}
+          <h3>{x.name}</h3>
+          <span>{x.sub}</span>
+          <b>{t('Kategoriyi İncele', 'View category')} →</b>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="brandline">
+    <Brands scroll c={c} />
+  </section>
+  <section class="row touch">
+    <div>
+      <h2>{c.contact}</h2>
+      <a href={'mailto:' + email}>{email}</a>
+      <p>{address}</p>
+    </div>
+    <Button href={root + 'iletisim/#aft-inquiry'}>{c.quote}</Button>
+  </section>
+</div>

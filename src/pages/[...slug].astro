@@ -1,0 +1,12 @@
+---
+import { routes } from '../data/routes';
+import Layout from '../Layout.astro';
+export function getStaticPaths() {
+  return routes().map(({ url, path, lang }) => ({
+    params: { slug: url.slice(1, -1) || undefined },
+    props: { path, lang },
+  }));
+}
+---
+
+<Layout {...Astro.props} />

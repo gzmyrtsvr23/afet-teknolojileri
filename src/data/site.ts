@@ -1,0 +1,101 @@
+export type Lang = 'tr' | 'en';
+export const tr = (lang: Lang) => (a: string, b: string) =>
+  lang === 'tr' ? a : b;
+export const origin = new URL(import.meta.env.SITE).origin;
+export const base = import.meta.env.BASE_URL;
+export const address = 'Çaydaçıra, Prof. Dr. Nuri Orhan Bulvarı No: 5, Elazığ';
+export const email = 'info@afetteknolojileri.com';
+export const map =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(address);
+export const pdf = base + 'AFT-Power-2026.pdf';
+export const brands = [
+  { name: 'Müşavir Panel', url: 'https://musavirpanel.com' },
+  { name: 'Karbon Zeka', url: 'https://karbonzeka.com' },
+  { name: 'Teşvikçin', url: 'https://tesvikcin.com' },
+  { name: 'Dijital Konut', url: 'https://dijitalkonut.com' },
+  { name: 'EXOPULSE' },
+  { name: 'Mavi Hasat', url: 'https://mavihasat.com' },
+  { name: 'Voltekno' },
+];
+export function copy(lang: Lang) {
+  const t = tr(lang),
+    root = base + (lang === 'en' ? 'en/' : '');
+  const cats = [
+    {
+      path: 'kategoriler/aft-power/',
+      name: 'AFT Power',
+      sub: t('Enerji ve Güç Sistemleri', 'Energy and Power Systems'),
+      image: 17,
+      desc: t(
+        'Taşınabilir güç paketlerinden şebeke ölçeğinde enerji depolamaya ve araç şarj istasyonlarına kadar AFT Power ürünlerini inceleyin.',
+        'Explore AFT Power products, from portable power packs to grid-scale storage and vehicle charging stations.',
+      ),
+    },
+    {
+      path: 'kategoriler/giyilebilir-teknolojiler/',
+      name: t('Giyilebilir Teknolojiler', 'Wearable Technologies'),
+      sub: t('Dış İskelet Sistemleri', 'Exoskeleton Systems'),
+      image: 9,
+      desc: t(
+        'Saha operasyonlarına yönelik dış iskelet sistemlerini ve giyilebilir donanımları inceleyin.',
+        'Explore exoskeleton systems and wearable equipment for field operations.',
+      ),
+    },
+    {
+      path: 'software/',
+      name: t('AFT Yazılım', 'AFT Software'),
+      sub: t('Dijital Çözümler', 'Digital Solutions'),
+      image: null,
+      desc: t(
+        'İşletmelerin günlük iş süreçlerini dijital ortama taşımasına yardımcı olan kurumsal yazılım çözümleri.',
+        'Enterprise software solutions that help businesses digitise day-to-day workflows.',
+      ),
+    },
+  ];
+  return {
+    t,
+    root,
+    cats,
+    home: t('Ana Sayfa', 'Home'),
+    company: t('Kurumsal', 'Company'),
+    about: t('Hakkımızda', 'About us'),
+    categories: t('Kategoriler', 'Categories'),
+    brands: t('Markalarımız', 'Our brands'),
+    contact: t('İletişim', 'Contact'),
+    quote: t('Teklif Talep Et', 'Request a quote'),
+    catalog: t('PDF Katalog', 'PDF catalogue'),
+    intro: t(
+      'Afet Teknolojileri, enerji depolama, mobil güç, giyilebilir teknolojiler ve kurumsal yazılım alanlarında çözümler sunan Elazığ merkezli bir teknoloji şirketidir.',
+      'Based in Elazığ, Türkiye, Afet Teknolojileri develops energy storage, mobile power, wearable technology and enterprise software solutions.',
+    ),
+    more: t(
+      'Mobil batarya depolama araçlarından taşınabilir güç ünitelerine, dış iskelet donanımlarından dijital sistemlere kadar saha ekiplerinin ve işletmelerin ihtiyaçlarına yönelik çözümler geliştiriyoruz.',
+      'We develop solutions for field teams and businesses, from mobile battery storage vehicles and portable power units to exoskeletons and digital systems.',
+    ),
+    hero: t(
+      'Enerji ve güç sistemlerinden giyilebilir teknolojilere, dijital çözümlerden saha operasyonlarına uzanan mühendislik çözümleri.',
+      'Engineering solutions spanning energy and power systems, wearable technology, digital services and field operations.',
+    ),
+    production: [
+      t(
+        'Üretim hattındaki batarya modülleri',
+        'Battery modules on the production line',
+      ),
+      t(
+        'Güç paketi ve üretim ekipmanları',
+        'Power pack and production equipment',
+      ),
+      t('Üretim hattından detay', 'Production line detail'),
+      t('Çanta tip güç paketi', 'Case-type power pack'),
+    ],
+  };
+}
+export type Copy = ReturnType<typeof copy>;
+export const paths = [
+  '',
+  'kurumsal/',
+  'markalar/',
+  'iletisim/',
+  ...copy('tr').cats.map((c) => c.path),
+];

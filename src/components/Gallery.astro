@@ -1,0 +1,60 @@
+---
+import Photo from './Photo.astro';
+interface Props {
+  items: number[];
+  alts: string[];
+  en: boolean;
+  product?: boolean;
+}
+const { items, alts, en, product } = Astro.props;
+---
+
+<div class:list={['gallery', { product }]}>
+  {items.map((id, i) => (
+    <div class="slide" hidden={i !== 0}>
+      <Photo eager={!i} id={id} alt={alts[i]} />
+    </div>
+  ))}
+  {items.length > 1 && (
+    <div class="controls">
+      {[-1, 1].map((step) => (
+        <button
+          aria-label={
+            step === 1
+              ? en
+                ? 'Next image'
+                : 'Sonraki görsel'
+              : en
+                ? 'Previous image'
+                : 'Önceki görsel'
+          }
+          data-step={step}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d={step === 1 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'} />
+          </svg>
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+<script>
+  for (const gallery of document.querySelectorAll('.gallery')) {
+    const slides = gallery.querySelectorAll<HTMLElement>('.slide');
+    let i = 0;
+    for (const b of gallery.querySelectorAll('button'))
+      b.onclick = () => {
+        slides[i].hidden = true;
+        i = (i + Number(b.dataset.step) + slides.length) % slides.length;
+        slides[i].hidden = false;
+      };
+  }
+</script>

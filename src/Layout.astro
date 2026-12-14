@@ -1,0 +1,185 @@
+---
+import './styles/main.css';
+import Header from './components/Header.astro';
+import Footer from './components/Footer.astro';
+import Home from './components/Home.astro';
+import Contact from './components/Contact.astro';
+import Brands from './components/Brands.astro';
+import Catalog from './components/Catalog.astro';
+import Photo from './components/Photo.astro';
+import { copy, base, origin, email, type Lang } from './data/site';
+import { catalog } from './data/products';
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+const c = copy(lang),
+  { t, root } = c;
+const products = catalog(lang),
+  p = products.find((x) => x.path === path),
+  cat = p?.category ?? c.cats.find((x) => x.path === path);
+const missing = path === '404/';
+const title =
+  p?.name ??
+  cat?.name ??
+  {
+    '': t(
+      'Enerji, Giyilebilir Teknolojiler ve Yazılım',
+      'Energy, Wearable Technology and Software',
+    ),
+    'kurumsal/': c.company,
+    'markalar/': c.brands,
+    'iletisim/': c.contact,
+  }[path] ??
+  '404';
+const description =
+  p?.desc ??
+  cat?.desc ??
+  (path === 'kurumsal/'
+    ? c.intro
+    : path === 'markalar/'
+      ? t(
+          'Afet Teknolojileri bünyesindeki yedi markayı keşfedin.',
+          'Explore the seven brands of Afet Teknolojileri.',
+        )
+      : path === 'iletisim/'
+        ? t(
+            'Ürünlerimiz için teklif alın veya Elazığ ekibimize ulaşın.',
+            'Request a quote or contact our team in Elazığ.',
+          )
+        : c.hero);
+const url = origin + root + path;
+const image =
+  origin + base + 'images/' + (p?.images[0] ?? cat?.image ?? 22) + '-960.webp';
+const crumbs = [
+  { name: c.home, url: origin + root },
+  ...(p
+    ? [{ name: p.category.name, url: origin + root + p.category.path }]
+    : []),
+  { name: title, url },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Afet Teknolojileri',
+      legalName: 'Afet Teknolojileri Ticaret ve Sanayi Limited Şirketi',
+      url: origin + base,
+      logo: origin + base + 'icon.png',
+      email,
+    },
+    { '@type': 'WebSite', name: 'Afet Teknolojileri', url: origin + base },
+    ...(p
+      ? [{ '@type': 'Product', name: title, image, description, url }]
+      : []),
+    ...(path
+      ? [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbs.map((x, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: x.name,
+              item: x.url,
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'"
+      />
+    )}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} | Afet Teknolojileri</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={base + 'icon.png'} />
+    {(missing || !import.meta.env.PROD || !process.env.PAGES_URL) && (
+      <meta name="robots" content="noindex,nofollow" />
+    )}
+    {!missing && (
+      <>
+        <link rel="canonical" href={url} />
+        <link rel="alternate" hreflang="tr" href={origin + base + path} />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={origin + base + 'en/' + path}
+        />
+      </>
+    )}
+    <meta property="og:title" content={title + ' | Afet Teknolojileri'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content="website" />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t('Ana içeriğe geç', 'Skip to content')}
+    </a>
+    <Header c={c} path={missing ? '' : path} />
+    <main id="main">
+      {!path ? (
+        <Home c={c} />
+      ) : (
+        <div class="wrap inner">
+          <nav class="crumbs" aria-label={t('Sayfa yolu', 'Breadcrumb')}>
+            {crumbs.map((x, i) =>
+              i === crumbs.length - 1 ? (
+                <span aria-current="page">{x.name}</span>
+              ) : (
+                <a href={x.url.slice(origin.length)}>{x.name}</a>
+              ),
+            )}
+          </nav>
+          {missing ? (
+            <>
+              <h1>404 — Sayfa bulunamadı</h1>
+              <a href={base}>Ana Sayfa</a>
+            </>
+          ) : cat ? (
+            <Catalog c={c} products={products} category={cat} product={p} />
+          ) : (
+            <>
+              <h1>{title}</h1>
+              {path === 'kurumsal/' ? (
+                <>
+                  <p class="lead">{c.intro}</p>
+                  <p class="lead">{c.more}</p>
+                  <div class="photos">
+                    {[22, 19, 20, 21].map((id, i) => (
+                      <Photo id={id} alt={c.production[i]} />
+                    ))}
+                  </div>
+                </>
+              ) : path === 'markalar/' ? (
+                <Brands c={c} />
+              ) : (
+                <Contact c={c} products={products} />
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </main>
+    <Footer c={c} />
+  </body>
+</html>

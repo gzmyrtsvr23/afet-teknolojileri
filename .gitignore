@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+/24.0.0
+.env*
+!.env.example
+tmp/
+*.log
+.DS_Store
+Thumbs.db
+/*.pdf
+/*.png
+/*.jpeg
+/*.jpg
+playwright-report/
+test-results/

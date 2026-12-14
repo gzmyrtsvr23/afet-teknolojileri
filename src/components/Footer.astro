@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import { map, pdf, email, type Copy } from '../data/site';
+interface Props {
+  c: Copy;
+}
+const { c } = Astro.props;
+---
+
+<footer>
+  <div class="wrap">
+    <div class="columns">
+      <div>
+        <Logo root={c.root} />
+      </div>
+      <div>
+        <strong>{c.company}</strong>
+        <a href={c.root + 'kurumsal/'}>{c.about}</a>
+        <a href={c.root + 'markalar/'}>{c.brands}</a>
+      </div>
+      <div>
+        <strong>{c.t('Çözümler', 'Solutions')}</strong>
+        {c.cats.map((x) => (
+          <a href={c.root + x.path}>{x.name}</a>
+        ))}
+        <a href={pdf}>{c.catalog}</a>
+      </div>
+      <div>
+        <strong>{c.contact}</strong>
+        <a href={c.root + 'iletisim/#aft-inquiry'}>{c.quote}</a>
+        <a href={map} target="_blank" rel="noopener noreferrer">
+          {c.t('Haritada Ara', 'View map')}
+        </a>
+        <a href={'mailto:' + email}>{email}</a>
+      </div>
+    </div>
+    <small>
+      © {new Date().getFullYear()} Afet Teknolojileri.{' '}
+      {c.t('Tüm hakları saklıdır.', 'All rights reserved.')}
+    </small>
+  </div>
+</footer>
