@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  channel: process.env.CHROMIUM_CHANNEL,
+});
 try {
   const page = await browser.newPage({
     baseURL:

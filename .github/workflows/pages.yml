@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,9 +32,9 @@ jobs:
         env:
           PAGES_URL: ${{ steps.pages.outputs.base_url || 'https://example.github.io/afet-teknolojileri' }}
         run: npm run build
-      - run: npx playwright install --with-deps chromium
       - name: Browser checks
         env:
+          CHROMIUM_CHANNEL: chrome
           PAGES_URL: ${{ steps.pages.outputs.base_url || 'https://example.github.io/afet-teknolojileri' }}
         run: node tests/preview.mjs
       - uses: actions/upload-pages-artifact@v4

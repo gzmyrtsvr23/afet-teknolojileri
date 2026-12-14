@@ -7,7 +7,13 @@ const prefix = url.slice(host.length);
 const engine = process.env.BROWSER || 'chromium';
 const browser = await { chromium, firefox, webkit, edge: chromium }[
   engine
-].launch(engine === 'edge' ? { channel: 'msedge' } : {});
+].launch(
+  engine === 'edge'
+    ? { channel: 'msedge' }
+    : engine === 'chromium'
+      ? { channel: process.env.CHROMIUM_CHANNEL }
+      : {},
+);
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 920 },
