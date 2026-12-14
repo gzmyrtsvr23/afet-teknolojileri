@@ -72,16 +72,17 @@ const hero: { desktop: string; mobile: string } = { desktop: '', mobile: '' };
           {x.image !== null ? (
             <Photo small id={x.image} alt={x.sub} />
           ) : (
-            <svg
-              class="code"
-              viewBox="0 0 200 100"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              aria-hidden="true"
-            >
-              <path d="M66 19L27 50l39 31m68-62 39 31-39 31M115 6 85 94" />
-            </svg>
+            <img
+              class="software-preview"
+              src={import.meta.env.BASE_URL + 'images/software/os.webp'}
+              alt={t(
+                'AFT OS enerji izleme ekranı',
+                'AFT OS energy monitoring screen',
+              )}
+              width="1200"
+              height="900"
+              loading="lazy"
+            />
           )}
           <h3>{x.name}</h3>
           <span>{x.sub}</span>

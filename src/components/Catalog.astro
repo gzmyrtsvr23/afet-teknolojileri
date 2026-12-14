@@ -1,6 +1,7 @@
 ---
 import type { Copy } from '../data/site';
-import { pdf, brands } from '../data/site';
+import Software from './Software.astro';
+import { pdf } from '../data/site';
 import type { Product } from '../data/products';
 import Photo from './Photo.astro';
 import Gallery from './Gallery.astro';
@@ -15,28 +16,19 @@ const { c, category, products, product: p } = Astro.props;
 const { t, root } = c;
 ---
 
-{p ? (
+{category.path === 'software/' ? (
+  <Software c={c} products={products.filter((x) => x.software)} product={p} />
+) : p ? (
   <>
     <div class="split detail">
-      {p.website ? (
-        <a
-          class="siteLink"
-          href={p.website}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {p.name} ↗
-        </a>
-      ) : (
-        <Gallery
-          product
-          items={p.images}
-          alts={p.images.map(
-            (_, i) => p.name + ' — ' + t('görsel ', 'view ') + (i + 1),
-          )}
-          en={root !== import.meta.env.BASE_URL}
-        />
-      )}
+      <Gallery
+        product
+        items={p.images}
+        alts={p.images.map(
+          (_, i) => p.name + ' — ' + t('görsel ', 'view ') + (i + 1),
+        )}
+        en={root !== import.meta.env.BASE_URL}
+      />
       <div>
         <h1>{p.name}</h1>
         <p>{p.desc}</p>
@@ -78,19 +70,6 @@ const { t, root } = c;
   <>
     <h1>{category.name}</h1>
     <p class="lead">{category.desc}</p>
-    {category.image === null && (
-      <div class="software">
-        {brands
-          .filter(
-            (b) => b.software && !products.some((x) => x.website === b.url),
-          )
-          .map((b) => (
-            <a href={b.url} target="_blank" rel="noopener noreferrer">
-              {b.name} ↗
-            </a>
-          ))}
-      </div>
-    )}
     <div class="cards">
       {products
         .filter((x) => x.category.path === category.path)

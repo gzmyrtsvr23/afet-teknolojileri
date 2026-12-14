@@ -1,0 +1,25 @@
+---
+import { base } from '../../../data/site';
+export function getStaticPaths() {
+  return [undefined, 'en'].flatMap((lang) =>
+    ['karbon-zeka', 'tesvikcin', 'mavi-hasat'].map((old) => ({
+      params: { lang, old },
+    })),
+  );
+}
+const en = Astro.params.lang === 'en';
+const destination = base + (en ? 'en/' : '') + 'markalar/';
+---
+
+<!doctype html>
+<html lang={en ? 'en' : 'tr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={'0;url=' + destination} />
+    <title>{en?'Our brands':'Markalarımız'}</title>
+  </head>
+  <body>
+    <a href={destination}>{en ? 'Our brands' : 'Markalarımız'}</a>
+  </body>
+</html>

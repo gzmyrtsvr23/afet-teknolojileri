@@ -16,7 +16,6 @@ export const brands = [
     logo: 'musavir-panel.svg',
     width: 277,
     height: 193,
-    software: true,
   },
   {
     name: 'Karbon Zeka',
@@ -24,7 +23,6 @@ export const brands = [
     logo: 'karbon-zeka.webp',
     width: 150,
     height: 150,
-    software: true,
   },
   {
     name: 'Teşvikçin',
@@ -33,7 +31,6 @@ export const brands = [
     width: 144,
     height: 176,
     lightMark: true,
-    software: true,
   },
   {
     name: 'Dijital Konut',
@@ -41,7 +38,6 @@ export const brands = [
     logo: 'dijital-konut.webp',
     width: 240,
     height: 153,
-    software: true,
   },
   {
     name: 'EXOPULSE',
@@ -57,7 +53,6 @@ export const brands = [
     logo: 'mavi-hasat.svg',
     width: 32,
     height: 32,
-    software: true,
   },
   {
     name: 'Voltekno',
@@ -95,11 +90,11 @@ export function copy(lang: Lang) {
     {
       path: 'software/',
       name: t('AFT Yazılım', 'AFT Software'),
-      sub: t('Dijital Çözümler', 'Digital Solutions'),
+      sub: t('Kurumsal Yazılım Çözümleri', 'Enterprise Software'),
       image: null,
       desc: t(
-        'İşletmelerin günlük iş süreçlerini dijital ortama taşımasına yardımcı olan kurumsal yazılım çözümleri.',
-        'Enterprise software solutions that help businesses digitise day-to-day workflows.',
+        'Üretim planından kalite denetimine, sahadaki enerji takibinden ERP entegrasyonuna kadar işletmenizin çalışma biçimine uygun yazılımlar geliştiriyoruz.',
+        'We build software around the way your teams plan production, inspect quality, monitor energy in the field and connect existing systems.',
       ),
     },
   ];

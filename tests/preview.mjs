@@ -5,7 +5,7 @@ try {
   const base = new URL(process.env.PAGES_URL || 'https://afetteknolojileri.com')
     .pathname;
   process.env.SITE = 'http://127.0.0.1:' + server.port + base;
-  for (const test of ['browser', 'interactions']) {
+  for (const test of ['browser', 'interactions', 'software']) {
     await new Promise((resolve, reject) => {
       const task = spawn(process.execPath, ['tests/' + test + '.mjs'], {
         stdio: 'inherit',

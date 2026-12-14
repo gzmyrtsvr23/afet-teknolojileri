@@ -1,4 +1,5 @@
-import { brands, copy, type Lang } from './site';
+import { softwareModules, type SoftwareModule } from './software';
+import { copy, type Lang } from './site';
 export function catalog(lang: Lang) {
   const { t, cats } = copy(lang);
   const dims = (l: string, w: string, h: string, m: string) => ({
@@ -81,11 +82,11 @@ export function catalog(lang: Lang) {
     specs: Record<string, string>,
     page: number,
     detail = '',
-    website = '',
+    software?: SoftwareModule,
   ) {
-    const category = cats[website ? 2 : page ? 0 : 1];
+    const category = cats[software ? 2 : page ? 0 : 1];
     return {
-      website,
+      software,
       slug,
       name,
       images,
@@ -291,44 +292,17 @@ export function catalog(lang: Lang) {
         ),
       ),
     ),
-    item(
-      'karbon-zeka',
-      'Karbon Zeka',
-      [],
-      t(
-        'Kurumsal karbon ayak izini hesaplamak, faaliyet verilerini toplamak ve emisyon raporları hazırlamak için web tabanlı yazılım.',
-        'Web software for collecting activity data, calculating corporate carbon footprints and reporting emissions.',
+    ...softwareModules(lang).map((module) =>
+      item(
+        module.slug,
+        module.name,
+        [],
+        module.desc,
+        {},
+        0,
+        module.detail,
+        module,
       ),
-      {},
-      0,
-      '',
-      brands[1].url,
-    ),
-    item(
-      'tesvikcin',
-      'Teşvikçin',
-      [],
-      t(
-        'İşletmelerin kendilerine uygun hibe ve teşvikleri bulmasına ve başvurularını takip etmesine yardımcı olan platform.',
-        'A platform for businesses to identify relevant grants and incentives and track applications.',
-      ),
-      {},
-      0,
-      '',
-      brands[2].url,
-    ),
-    item(
-      'mavi-hasat',
-      'Mavi Hasat',
-      [],
-      t(
-        'Balık çiftliklerinde kafes ve lot kayıtlarını, yem kullanımını ve stok hareketlerini takip etmeye yönelik yazılım.',
-        'Software for tracking cages, lots, feed use and stock movements on fish farms.',
-      ),
-      {},
-      0,
-      '',
-      brands[5].url,
     ),
     item(
       'exopulse',

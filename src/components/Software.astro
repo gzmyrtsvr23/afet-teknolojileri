@@ -1,0 +1,294 @@
+---
+import type { Copy } from '../data/site';
+import type { Product } from '../data/products';
+import Button from './Button.astro';
+interface Props {
+  c: Copy;
+  products: Product[];
+  product?: Product;
+}
+const { c, products, product: p } = Astro.props;
+const { root, t } = c;
+const category = c.cats[2];
+const image = (key: string) =>
+  import.meta.env.BASE_URL + 'images/software/' + key + '.webp';
+const inquiry = (path: string) =>
+  root + 'iletisim/?product=' + encodeURIComponent(path) + '#aft-inquiry';
+---
+
+{p?.software ? (
+  <>
+    <section class="solution">
+      <div>
+        <h1>{p.name}</h1>
+        <p>{p.desc}</p>
+        <p>{p.detail}</p>
+        <Button
+          link
+          href={
+            root +
+            'iletisim/?product=' +
+            encodeURIComponent(p.path) +
+            '&request=demo#aft-inquiry'
+          }
+        >
+          {t('Demo Talep Et', 'Request a demo')}
+        </Button>
+      </div>
+      <img
+        src={image(p.software.image)}
+        width="1200"
+        height="900"
+        alt={p.software.alt}
+      />
+    </section>
+    <section class="brief">
+      <div>
+        <h2>{t('Projenizi anlatın', 'Tell us about your project')}</h2>
+        <p>{p.software.prompt}</p>
+      </div>
+      <Button href={inquiry(p.path)}>{c.quote}</Button>
+    </section>
+    <nav
+      class="related"
+      aria-label={t('Diğer yazılım çözümleri', 'Other software solutions')}
+    >
+      {products
+        .filter((x) => x.slug !== p.slug)
+        .map((x) => (
+          <a href={root + x.path}>
+            {x.name}
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+    </nav>
+  </>
+) : (
+  <>
+    <div class="intro">
+      <h1>{category.name}</h1>
+      <p>{category.desc}</p>
+    </div>
+    <section class="explorer" aria-label={category.sub}>
+      <div class="modules">
+        {products.map(
+          (x, i) =>
+            x.software && (
+              <details name="solutions" open={i === 0}>
+                <summary>
+                  <h2>{x.name}</h2>
+                </summary>
+                <div class="screen">
+                  <img
+                    src={image(x.software.image)}
+                    loading={i ? 'lazy' : 'eager'}
+                    width="1200"
+                    height="900"
+                    alt={x.software.alt}
+                  />
+                  <span>{x.software.focus}</span>
+                </div>
+                <p>{x.desc}</p>
+                <Button link href={root + x.path}>
+                  {t('Çözümü İncele', 'Explore solution')}
+                </Button>
+              </details>
+            ),
+        )}
+      </div>
+    </section>
+    <div class="brief">
+      <div>
+        <h2>{t('Yazılım projeniz için', 'Planning a software project?')}</h2>
+        <p>
+          {t(
+            'Ekibinizin hangi işi nasıl yürüttüğünü ve nerede zorlandığını bize anlatın.',
+            'Tell us how your team works today and where you run into difficulties.',
+          )}
+        </p>
+      </div>
+      <Button href={inquiry(category.path)}>{c.quote}</Button>
+    </div>
+  </>
+)}
+<script>
+  const modules =
+    document.querySelectorAll<HTMLDetailsElement>('.modules details');
+  for (const item of modules) {
+    item.querySelector('summary')!.addEventListener('click', (event) => {
+      if (item.open) {
+        event.preventDefault();
+        return;
+      }
+      for (const other of modules) if (other !== item) other.open = false;
+      if (matchMedia('(max-width: 850px)').matches)
+        requestAnimationFrame(() => {
+          if (item.getBoundingClientRect().top < 0)
+            item.scrollIntoView({ block: 'start' });
+        });
+    });
+  }
+</script>
+<style>
+  .intro,
+  .brief,
+  .related,
+  .related a,
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .intro p {
+    max-width: 630px;
+    margin: 0;
+  }
+  .solution,
+  .explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 6%;
+    align-items: center;
+  }
+  .solution h1 {
+    font-size: var(--section);
+  }
+  .explorer {
+    position: relative;
+    align-items: start;
+    margin-top: clamp(32px, 4vw, 62px);
+  }
+  .explorer:after {
+    content: '';
+    aspect-ratio: 4/3;
+    margin-bottom: 46px;
+  }
+  .screen {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: calc(94% * 1.1 / 2.1);
+  }
+  .screen span {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+    color: var(--muted);
+  }
+  .screen span:before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--red);
+  }
+  img {
+    border-radius: 4px;
+  }
+  details {
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 16px;
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  details[open] {
+    border-top: 2px solid var(--red);
+    padding-bottom: 14px;
+  }
+  details p {
+    margin: 0;
+    font-size: 15px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 21px 0;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h2,
+  .brief h2 {
+    font-size: clamp(26px, 2.35vw, 36px);
+  }
+  summary:after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+  }
+  details[open] summary,
+  summary:hover,
+  .related a span {
+    color: var(--red);
+  }
+  details[open] summary:after {
+    content: '−';
+  }
+  .brief {
+    margin-top: var(--gap);
+    background: var(--smoke);
+    padding: clamp(22px, 3vw, 40px);
+  }
+  .brief p {
+    margin: 8px 0 0;
+    max-width: 680px;
+  }
+  .brief :global(a) {
+    flex-shrink: 0;
+  }
+  .related {
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .related a {
+    font-weight: 600;
+    font-size: 14px;
+    gap: 12px;
+    min-height: 44px;
+  }
+  @media (max-width: 1100px) {
+    .intro p {
+      max-width: 54%;
+    }
+  }
+  @media (max-width: 850px) {
+    .intro,
+    .brief,
+    .related {
+      flex-direction: column;
+      align-items: start;
+      gap: 16px;
+    }
+    .intro p {
+      max-width: none;
+    }
+    .solution,
+    .explorer {
+      display: block;
+    }
+    .explorer:after {
+      display: none;
+    }
+    .screen {
+      position: static;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    .screen span {
+      font-size: 13px;
+    }
+    summary {
+      padding: 18px 0;
+    }
+    .related {
+      gap: 6px;
+    }
+    .related a {
+      width: 100%;
+    }
+  }
+</style>

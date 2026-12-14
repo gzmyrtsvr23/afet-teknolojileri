@@ -51,7 +51,17 @@ const description =
         : c.hero);
 const url = origin + root + path;
 const image =
-  origin + base + 'images/' + (p?.images[0] ?? cat?.image ?? 22) + '-960.webp';
+  cat?.path === 'software/'
+    ? origin +
+      base +
+      'images/software/' +
+      (p?.software?.image ?? 'erp') +
+      '.webp'
+    : origin +
+      base +
+      'images/' +
+      (p?.images[0] ?? cat?.image ?? 22) +
+      '-960.webp';
 const crumbs = [
   { name: c.home, url: origin + root },
   ...(p
@@ -72,7 +82,15 @@ const schema = {
     },
     { '@type': 'WebSite', name: 'Afet Teknolojileri', url: origin + base },
     ...(p
-      ? [{ '@type': 'Product', name: title, image, description, url }]
+      ? [
+          {
+            '@type': p.software ? 'Service' : 'Product',
+            name: title,
+            image,
+            description,
+            url,
+          },
+        ]
       : []),
     ...(path
       ? [

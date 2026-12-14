@@ -23,6 +23,11 @@ const { t } = c;
     id="aft-inquiry"
     data-to={email}
     data-title={c.quote}
+    data-demo={t('Demo talebi', 'Demo request')}
+    data-demo-message={t(
+      'Bu çözüm için bir demo talep ediyorum.',
+      'I would like a demo of this solution.',
+    )}
     data-invalid={t(
       'Lütfen bu alanı kontrol edin.',
       'Please check this field.',
@@ -96,6 +101,17 @@ const { t } = c;
     (o) => o.dataset.path === path,
   );
   if (selected) select.value = selected.value;
+  if (
+    selected &&
+    path?.startsWith('software/') &&
+    new URLSearchParams(location.search).get('request') === 'demo'
+  ) {
+    const message = form.querySelector<HTMLTextAreaElement>(
+      'textarea[name="message"]',
+    )!;
+    message.value = form.dataset.demoMessage!;
+    form.dataset.title = form.dataset.demo;
+  }
   const draft = document.getElementById('draft')!;
   form.querySelector('button')!.disabled = false;
   form.oninput = () => {
