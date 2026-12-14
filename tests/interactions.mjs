@@ -34,6 +34,12 @@ try {
     const links = page.locator('.group').first().locator('a');
     assert.equal(await links.count(), 7);
     for (const link of await links.all()) {
+      assert.equal(
+        await link
+          .locator('.brand-lockup')
+          .evaluate((e) => getComputedStyle(e).backgroundColor),
+        'rgb(255, 255, 255)',
+      );
       const image = link.locator('img');
       await image.evaluate(async (img) => {
         img.loading = 'eager';

@@ -32,7 +32,7 @@ export const brands = [
     logo: 'tesvikcin.webp',
     width: 144,
     height: 176,
-    dark: true,
+    lightMark: true,
     software: true,
   },
   {
@@ -46,11 +46,10 @@ export const brands = [
   {
     name: 'EXOPULSE',
     url: 'https://exopulse.stnm.com.tr/',
-    logo: 'exopulse.webp',
-    width: 520,
-    height: 191,
-    wordmark: true,
-    dark: true,
+    logo: 'exopulse-mark.webp',
+    width: 180,
+    height: 180,
+    lightMark: true,
   },
   {
     name: 'Mavi Hasat',
