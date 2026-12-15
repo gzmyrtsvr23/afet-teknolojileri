@@ -180,9 +180,11 @@ const schema = {
               <h1>{title}</h1>
               {path === 'kurumsal/' ? (
                 <>
-                  <p class="lead">{c.intro}</p>
-                  <p class="lead">{c.more}</p>
-                  <p class="lead">{c.operations}</p>
+                  <div class="lead company-copy">
+                    <p>{c.intro}</p>
+                    <p>{c.more}</p>
+                    <p>{c.operations}</p>
+                  </div>
                   <div class="photos">
                     {[22, 19, 20, 21].map((id, i) => (
                       <Photo id={id} alt={c.production[i]} />

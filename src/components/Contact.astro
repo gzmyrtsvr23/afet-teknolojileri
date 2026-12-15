@@ -41,7 +41,7 @@ const { t } = c;
         ['phone', t('Telefon', 'Phone'), 'tel', 'tel'],
       ] as const
     ).map(([name, title, type, auto]) => (
-      <label>
+      <label class="short-field">
         {title}
         {['name', 'email'].includes(name) ? ' *' : ''}
         <input
@@ -72,13 +72,13 @@ const { t } = c;
         minlength="5"
         maxlength="3000"
         required
-        rows="5"
+        rows="3"
       ></textarea>
     </label>
     <p>
       {t(
-        'Taslağı e-posta uygulamanızda kontrol edip gönderin. Uygulama açılmazsa metni kopyalayıp yukarıdaki adrese iletebilirsiniz.',
-        'Review and send the draft in your email app. If it does not open, copy the text and email it to the address above.',
+        'Taslağı e-posta uygulamanızdan gönderin. Uygulama açılmazsa metni kopyalayın.',
+        'Send the draft from your email app. If the app does not open, copy the text.',
       )}
     </p>
     <button class="action" disabled>
