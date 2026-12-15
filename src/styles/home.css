@@ -67,8 +67,23 @@
   position: relative;
   min-width: 0;
 }
+.gallery[data-cycle] {
+  display: grid;
+}
+.gallery[data-cycle] .slide {
+  grid-area: 1/1;
+  min-width: 0;
+}
+[data-cycle] .slide {
+  opacity: 1;
+  transition: opacity 0.65s ease-in-out;
+}
+[data-cycle] .slide[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
 .slide img {
-  aspect-ratio: 1.72;
+  aspect-ratio: 1.5;
   object-fit: cover;
   border-radius: 3px;
 }
@@ -85,16 +100,14 @@
   display: flex;
   gap: 1px;
 }
-.controls button,
-#pause {
+.controls button {
   display: grid;
   place-items: center;
   background: var(--paper);
   width: 44px;
   height: 44px;
 }
-.controls button:hover,
-#pause:hover {
+.controls button:hover {
   background: var(--red);
   color: white;
 }
@@ -202,7 +215,7 @@
 .ticker .track {
   animation: move 40s linear infinite paused;
 }
-.ticker.visible:not(:hover, :focus-within, .paused) .track {
+.ticker.visible:not(:hover, :focus-within) .track {
   animation-play-state: running;
 }
 .ticker:focus-within {
@@ -268,8 +281,7 @@
   .ticker {
     overflow: auto;
   }
-  .ticker [aria-hidden],
-  #pause {
+  .ticker [aria-hidden] {
     display: none;
   }
 }

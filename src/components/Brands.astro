@@ -7,18 +7,7 @@ interface Props {
 const { c, scroll } = Astro.props;
 ---
 
-{scroll && (
-  <div class="row">
-    <h2>{c.brands}</h2>
-    <button
-      id="pause"
-      aria-pressed="false"
-      aria-label={c.t('Marka akışını duraklat', 'Pause brand animation')}
-    >
-      Ⅱ
-    </button>
-  </div>
-)}
+{scroll && <h2>{c.brands}</h2>}
 <div class={scroll ? 'ticker' : 'static'}>
   <div class="track">
     {(scroll ? [false, true] : [false]).map((duplicate) => (
@@ -54,17 +43,11 @@ const { c, scroll } = Astro.props;
   </div>
 </div>
 <script>
-  const pause = document.getElementById('pause');
   const ticker = document.querySelector<HTMLElement>('.ticker');
-  if (pause && ticker) {
+  if (ticker) {
     new IntersectionObserver(([e]) =>
       ticker.classList.toggle('visible', e.isIntersecting),
     ).observe(ticker);
-    pause.onclick = () => {
-      const stopped = ticker.classList.toggle('paused');
-      pause.ariaPressed = String(stopped);
-      pause.textContent = stopped ? '▶' : 'Ⅱ';
-    };
   }
 </script>
 <style>

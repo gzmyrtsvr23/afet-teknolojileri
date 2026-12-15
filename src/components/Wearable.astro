@@ -1,0 +1,74 @@
+---
+import Photo from './Photo.astro';
+interface Props {
+  id: 23 | 24;
+  name: string;
+  detail?: boolean;
+}
+const { id, name, detail } = Astro.props;
+const irgat = id === 24;
+---
+
+<div
+  class:list={['wearable', { irgat, large: detail }]}
+  data-cycle={irgat ? 5000 : undefined}
+>
+  <div class="slide">
+    <Photo id={id} alt={name} eager />
+  </div>
+  {irgat && (
+    <div class="slide closeup" aria-hidden="true">
+      <Photo id={id} alt={name} eager />
+    </div>
+  )}
+</div>
+<script>
+  import '../scripts/cycle';
+</script>
+<style>
+  .wearable {
+    position: relative;
+    overflow: hidden;
+    background: var(--smoke);
+    height: clamp(345px, 32vw, 480px);
+    border-radius: 3px;
+    margin-bottom: 24px;
+  }
+  .wearable.large {
+    height: clamp(430px, 45vw, 630px);
+    margin-bottom: 0;
+  }
+  .wearable .slide {
+    position: absolute;
+    inset: 0;
+  }
+  .wearable .slide :global(img) {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    aspect-ratio: 3/4;
+    padding: 0;
+    margin: 0;
+    object-fit: contain;
+    mask: url('/images/exopulse-mask.svg') center / 100% 100% no-repeat;
+  }
+  .wearable.irgat .slide :global(img) {
+    mask-image: url('/images/irgat-mask.svg');
+    transform: translateX(-9%);
+  }
+  .wearable.irgat .closeup :global(img) {
+    transform: scale(1.55) translate(-9%, 16%);
+  }
+  @media (max-width: 660px) {
+    .wearable,
+    .wearable.large {
+      height: clamp(325px, 110vw, 460px);
+    }
+    .wearable.irgat .closeup :global(img) {
+      transform: scale(1.48) translate(-9%, 15%);
+    }
+  }
+</style>

@@ -307,10 +307,10 @@ export function catalog(lang: Lang) {
     item(
       'exopulse',
       'EXOPULSE',
-      [9, 8],
+      [23],
       t(
-        'EXOPULSE dış iskelet sistemini iki farklı açıdan inceleyin.',
-        'View the EXOPULSE exoskeleton from two angles.',
+        'EXOPULSE dış iskeletinin bel ve bacaklardaki bağlantı noktalarını inceleyin.',
+        'Explore how the EXOPULSE exoskeleton fits around the waist and thighs.',
       ),
       {},
       0,
@@ -318,7 +318,7 @@ export function catalog(lang: Lang) {
     item(
       'irgat',
       'Irgat',
-      [14, 13, 12, 15],
+      [24],
       t(
         'Irgat donanımını ve kullanıcı üzerindeki yerleşimini inceleyin.',
         'Explore the Irgat equipment and its placement on the wearer.',

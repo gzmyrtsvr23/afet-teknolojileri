@@ -48,17 +48,14 @@ const hero: { desktop: string; mobile: string } = { desktop: '', mobile: '' };
     <div>
       <h2>{c.about}</h2>
       <p>{c.intro}</p>
-      <p>
-        {t(
-          'Saha ekiplerinin enerjiye erişimini kolaylaştırıyor, işletmelerin dijital iş süreçlerini destekliyoruz.',
-          'We help field teams access power and support businesses in managing digital workflows.',
-        )}
-      </p>
+      <p>{c.more}</p>
+      <p>{c.operations}</p>
       <Button link href={root + 'kurumsal/'}>
         {t('Bizi Tanıyın', 'Get to know us')}
       </Button>
     </div>
     <Gallery
+      autoMs={3500}
       items={[22, 19, 20, 21]}
       alts={c.production}
       en={root !== import.meta.env.BASE_URL}

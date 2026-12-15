@@ -24,13 +24,46 @@ try {
   assert.equal(await state(), 'running');
   await ticker.hover();
   assert.equal(await state(), 'paused');
+  assert.equal(await page.locator('#pause,.about button').count(), 0);
   await page.mouse.move(0, 0);
   assert.equal(await state(), 'running');
-  await page.locator('#pause').click();
-  assert.equal(await state(), 'paused');
-  await page.locator('#pause').click();
   await ticker.locator('a').first().focus();
   assert.equal(await state(), 'paused');
+  const about = page.locator('.about .gallery');
+  await about.scrollIntoViewIfNeeded();
+  assert.equal(await about.getAttribute('data-cycle'), '3500');
+  const initial = await about
+    .locator('.slide:not([aria-hidden]) img')
+    .getAttribute('src');
+  await page.waitForFunction(
+    (src) =>
+      document
+        .querySelector('.about .slide:not([aria-hidden]) img')
+        ?.getAttribute('src') !== src,
+    initial,
+    { timeout: 6500 },
+  );
+  await page.goto('kategoriler/giyilebilir-teknolojiler/');
+  const wearables = page.locator('.wearable');
+  assert.equal(await wearables.count(), 2);
+  for (const frame of await wearables.all()) {
+    assert.equal(
+      await frame.evaluate((el) => getComputedStyle(el).backgroundColor),
+      'rgb(243, 242, 242)',
+    );
+    const photo = frame.locator('img').first();
+    await photo.evaluate((img) => img.decode());
+    assert.ok(
+      await photo.evaluate(
+        (img) =>
+          img.offsetHeight === img.parentElement.clientHeight &&
+          getComputedStyle(img).maskImage !== 'none',
+      ),
+    );
+  }
+  await page
+    .locator('.irgat .closeup:not([aria-hidden])')
+    .waitFor({ timeout: 8500 });
   for (const path of ['./', 'en/', 'markalar/', 'en/markalar/']) {
     await page.goto(path);
     const links = page.locator('.group').first().locator('a');

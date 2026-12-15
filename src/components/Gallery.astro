@@ -5,17 +5,22 @@ interface Props {
   alts: string[];
   en: boolean;
   product?: boolean;
+  autoMs?: number;
 }
-const { items, alts, en, product } = Astro.props;
+const { items, alts, en, product, autoMs } = Astro.props;
 ---
 
-<div class:list={['gallery', { product }]}>
+<div class:list={['gallery', { product }]} data-cycle={autoMs}>
   {items.map((id, i) => (
-    <div class="slide" hidden={i !== 0}>
+    <div
+      class="slide"
+      hidden={!autoMs && i !== 0}
+      aria-hidden={autoMs && i !== 0 ? 'true' : undefined}
+    >
       <Photo eager={!i} id={id} alt={alts[i]} />
     </div>
   ))}
-  {items.length > 1 && (
+  {!autoMs && items.length > 1 && (
     <div class="controls">
       {[-1, 1].map((step) => (
         <button
@@ -47,6 +52,7 @@ const { items, alts, en, product } = Astro.props;
   )}
 </div>
 <script>
+  import '../scripts/cycle';
   for (const gallery of document.querySelectorAll('.gallery')) {
     const slides = gallery.querySelectorAll<HTMLElement>('.slide');
     let i = 0;

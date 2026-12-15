@@ -5,6 +5,7 @@ import { pdf } from '../data/site';
 import type { Product } from '../data/products';
 import Photo from './Photo.astro';
 import Gallery from './Gallery.astro';
+import Wearable from './Wearable.astro';
 import Button from './Button.astro';
 interface Props {
   c: Copy;
@@ -21,14 +22,18 @@ const { t, root } = c;
 ) : p ? (
   <>
     <div class="split detail">
-      <Gallery
-        product
-        items={p.images}
-        alts={p.images.map(
-          (_, i) => p.name + ' — ' + t('görsel ', 'view ') + (i + 1),
-        )}
-        en={root !== import.meta.env.BASE_URL}
-      />
+      {p.images[0] === 23 || p.images[0] === 24 ? (
+        <Wearable id={p.images[0]} name={p.name} detail />
+      ) : (
+        <Gallery
+          product
+          items={p.images}
+          alts={p.images.map(
+            (_, i) => p.name + ' — ' + t('görsel ', 'view ') + (i + 1),
+          )}
+          en={root !== import.meta.env.BASE_URL}
+        />
+      )}
       <div>
         <h1>{p.name}</h1>
         <p>{p.desc}</p>
@@ -70,13 +75,19 @@ const { t, root } = c;
   <>
     <h1>{category.name}</h1>
     <p class="lead">{category.desc}</p>
-    <div class="cards">
+    <div
+      class:list={['cards', { wearables: category.path === c.cats[1].path }]}
+    >
       {products
         .filter((x) => x.category.path === category.path)
         .map((x) => (
           <a href={root + x.path}>
-            {x.images.length > 0 && (
-              <Photo small id={x.images[0]} alt={x.name} />
+            {x.images[0] === 23 || x.images[0] === 24 ? (
+              <Wearable id={x.images[0]} name={x.name} />
+            ) : (
+              x.images.length > 0 && (
+                <Photo small id={x.images[0]} alt={x.name} />
+              )
             )}
             <h2>{x.name}</h2>
             <p>{x.desc}</p>

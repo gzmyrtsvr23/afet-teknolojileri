@@ -115,8 +115,12 @@ export function copy(lang: Lang) {
       'Based in Elazığ, Türkiye, Afet Teknolojileri develops energy storage, mobile power, wearable technology and enterprise software solutions.',
     ),
     more: t(
-      'Mobil batarya depolama araçlarından taşınabilir güç ünitelerine, dış iskelet donanımlarından dijital sistemlere kadar saha ekiplerinin ve işletmelerin ihtiyaçlarına yönelik çözümler geliştiriyoruz.',
-      'We develop solutions for field teams and businesses, from mobile battery storage vehicles and portable power units to exoskeletons and digital systems.',
+      'Şebekeye erişimin sınırlı olduğu sahalar için taşınabilir güç üniteleri ve araç üstü enerji depolama sistemleri geliştiriyoruz. Tesislerde ise batarya sistemlerini güneş enerjisi ve elektrikli araç şarj altyapısıyla bir araya getiriyoruz.',
+      'We develop portable power units and vehicle-mounted energy storage for sites with limited grid access. At facilities, we bring together battery storage, solar generation and electric vehicle charging.',
+    ),
+    operations: t(
+      'EXOPULSE ve Irgat ile saha ekiplerine yönelik giyilebilir donanımlar üzerinde çalışıyoruz. AFT Yazılım ekibimiz, üretim planlama ve kalite kontrol süreçlerini dijitalleştiriyor, AFT OS ile enerji üretimini ve tüketimini izlemeyi sağlıyor.',
+      'Our wearable technology work includes EXOPULSE and Irgat for field teams. AFT Software helps manufacturers digitise production planning and quality control, while AFT OS tracks energy generation and use.',
     ),
     hero: t(
       'Enerji ve güç sistemlerinden giyilebilir teknolojilere, dijital çözümlerden saha operasyonlarına uzanan mühendislik çözümleri.',
