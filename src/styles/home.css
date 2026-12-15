@@ -1,47 +1,57 @@
 .hero {
-  background: var(--hero-bg);
   position: relative;
   isolation: isolate;
-  text-align: var(--align);
-  padding: clamp(64px, 6vw, 104px) 0;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  align-items: center;
+  min-height: max(460px, 43vw);
+  padding: 44px 8% calc(44px + 6vw) 0;
+  text-align: center;
+  background: #f2eeee;
 }
-.hero:not(:has(picture)):before {
-  content: '';
+.hero > img {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(90deg, #2c2a2810 1px, transparent 1px),
-    linear-gradient(#2c2a2810 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center;
-  mask-image: linear-gradient(90deg, black, transparent 38% 62%, black);
-  z-index: -1;
-}
-.hero picture img {
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  object-position: var(--position);
   height: 100%;
+  object-fit: cover;
   z-index: -1;
 }
 .hero h1 {
-  font-size: clamp(48px, 5.65vw, 89px);
-  line-height: 1.015;
+  font-size: clamp(44px, 4.65vw, 82px);
+  line-height: 1.06;
 }
 .hero h1 span {
   display: block;
   color: var(--red);
 }
 .hero p {
-  max-width: 670px;
-  margin: 22px auto 30px;
-  font-size: clamp(16px, 1.25vw, 19px);
-  line-height: 1.65;
+  max-width: min(49vw, 620px);
+  margin: 18px auto 26px;
+  color: var(--ink);
+  font-size: clamp(15px, 1.22vw, 19px);
+  line-height: 1.6;
+  text-wrap: balance;
 }
 .hero svg {
   transform: rotate(90deg);
+}
+@media (max-width: 850px) {
+  .hero {
+    min-height: 0;
+    padding: 44px 0 38vw;
+  }
+  .hero > img {
+    top: auto;
+    height: auto;
+    mask-image: linear-gradient(transparent, black 32%);
+  }
+  .hero h1 {
+    font-size: clamp(25px, 7.8vw, 52px);
+  }
+  .hero p {
+    max-width: 520px;
+    font-size: 15px;
+    margin: 16px auto 22px;
+  }
 }
 .split {
   display: grid;
@@ -263,15 +273,6 @@
     align-items: start;
     flex-direction: column;
     gap: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(36px, 8vw, 56px);
-  }
-  .hero {
-    padding: 54px 0;
-  }
-  .hero p {
-    font-size: 15px;
   }
   .detail .gallery {
     order: 2;
