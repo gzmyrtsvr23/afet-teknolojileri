@@ -94,7 +94,10 @@ try {
     for (const src of await loc('img').evaluateAll((els) =>
       els.map((i) => i.getAttribute('src')),
     ))
-      assert.ok(fs.existsSync('dist' + src.slice(prefix.length)), src);
+      assert.ok(
+        fs.existsSync('dist' + new URL(src, host).pathname.slice(prefix.length)),
+        src,
+      );
     assert.equal(await loc('script[type="module"]:not([src])').count(), 0);
     assert.equal(await loc('link[hreflang]').count(), 2);
     assert.ok(
