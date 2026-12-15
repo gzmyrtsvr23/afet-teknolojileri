@@ -7,6 +7,7 @@ interface Props {
 }
 const { id, name, detail } = Astro.props;
 const irgat = id === 24;
+const version = detail ? undefined : irgat ? 'faaf3d02' : '8f85fb43';
 ---
 
 <div
@@ -14,11 +15,11 @@ const irgat = id === 24;
   data-cycle={irgat ? 5000 : undefined}
 >
   <div class="slide">
-    <Photo id={id} alt={name} eager />
+    <Photo id={id} alt={name} version={version} eager />
   </div>
   {irgat && (
     <div class="slide closeup" aria-hidden="true">
-      <Photo id={id} alt={name} eager />
+      <Photo id={id} alt={name} version={version} eager />
     </div>
   )}
 </div>

@@ -5,14 +5,16 @@ interface Props {
   alt: string;
   eager?: boolean;
   small?: boolean;
+  version?: string;
 }
-const { id, alt, eager, small } = Astro.props;
+const { id, alt, eager, small, version } = Astro.props;
+const suffix = version ? '?v=' + version : '';
 const [width, height] = (sizes as Record<string, number[]>)[id];
 const widths = id >= 19 ? [480, 960, 1440] : [480, 960];
 ---
 
 <img
-  src={import.meta.env.BASE_URL + 'images/' + id + '-960.webp'}
+  src={import.meta.env.BASE_URL + 'images/' + id + '-960.webp' + suffix}
   srcset={widths
     .map(
       (w) =>
@@ -21,7 +23,9 @@ const widths = id >= 19 ? [480, 960, 1440] : [480, 960];
         id +
         '-' +
         w +
-        '.webp ' +
+        '.webp' +
+        suffix +
+        ' ' +
         w +
         'w',
     )
