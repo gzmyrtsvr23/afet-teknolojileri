@@ -64,7 +64,26 @@ try {
   await page
     .locator('.irgat .closeup:not([aria-hidden])')
     .waitFor({ timeout: 8500 });
-  for (const path of ['./', 'en/', 'markalar/', 'en/markalar/']) {
+  for (const path of ['markalar/', 'en/markalar/']) {
+    await page.goto(path);
+    const buttons = page.locator('.portfolio button');
+    const visible = page.locator('.portfolio article:visible');
+    assert.equal(await buttons.count(), 7);
+    assert.equal(await visible.getAttribute('aria-label'), 'Voltekno');
+    for (const button of await buttons.all()) {
+      await button.click();
+      const name = await button.getAttribute('aria-label');
+      assert.equal(await visible.getAttribute('aria-label'), name);
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+      await visible.locator('img').evaluate((img) => img.decode());
+      const href = await visible.locator('a').getAttribute('href');
+      assert.match(href, /^https:/);
+      if (name === 'EXOPULSE')
+        assert.equal(href, 'https://exopulse.stnm.com.tr/');
+      if (name === 'Voltekno') assert.equal(href, 'https://www.voltekno.com/');
+    }
+  }
+  for (const path of ['./', 'en/']) {
     await page.goto(path);
     const links = page.locator('.group').first().locator('a');
     assert.equal(await links.count(), 7);

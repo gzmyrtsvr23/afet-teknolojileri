@@ -1,0 +1,437 @@
+---
+import { brands, type Copy } from '../data/site';
+interface Props {
+  c: Copy;
+}
+const { t } = Astro.props.c;
+const profiles = [
+  [
+    'Voltekno',
+    '#f2bb00',
+    t('Enerji ve şarj sistemleri', 'Energy and charging systems'),
+    t(
+      'Voltekno’nun güneş panellerini, lityum akülerini, inverterlerini ve elektrikli araç şarj çözümlerini inceleyin.',
+      'Explore solar panels, lithium batteries, inverters and electric vehicle charging solutions from Voltekno.',
+    ),
+  ],
+  [
+    'Müşavir Panel',
+    '#373dba',
+    t('Mali müşavirlik', 'Accounting practice management'),
+    t(
+      'Müşavir Panel ile mali müşavirlik ofisinizde mükelleflerinizi ve günlük işlerinizi tek ekrandan takip edin.',
+      'Manage clients and track daily tasks at your accounting practice with Müşavir Panel.',
+    ),
+  ],
+  [
+    'Karbon Zeka',
+    '#327757',
+    t('Karbon yönetimi', 'Carbon management'),
+    t(
+      'Karbon Zeka ile işletmenizin karbon ayak izini hesaplayın ve sera gazı emisyonlarınızı raporlayın.',
+      'Calculate your company’s carbon footprint and report greenhouse gas emissions with Karbon Zeka.',
+    ),
+  ],
+  [
+    'Teşvikçin',
+    '#5471bf',
+    t('Teşvik ve destekler', 'Grants and incentives'),
+    t(
+      'Teşvikçin ile işletmenize uygun hibe ve teşvik programlarını bulun, başvuru tarihlerini takip edin.',
+      'Find grants and incentives for your business and track application deadlines with Teşvikçin.',
+    ),
+  ],
+  [
+    'Dijital Konut',
+    '#454444',
+    t('Konut yönetimi', 'Property management'),
+    t(
+      'Dijital Konut ile sitenizin aidatlarını takip edin, giderleri paylaştırın ve sakinlerle iletişim kurun.',
+      'Track residential fees, allocate expenses and communicate with residents through Dijital Konut.',
+    ),
+  ],
+  [
+    'EXOPULSE',
+    '#bc2312',
+    t('Giyilebilir teknolojiler', 'Wearable technology'),
+    t(
+      'EXOPULSE’un kullanıcının hareketlerine uyum sağlayan modüler robotik dış iskelet sistemini keşfedin.',
+      'Explore the modular robotic exoskeleton from EXOPULSE that adapts to the wearer’s movements.',
+    ),
+  ],
+  [
+    'Mavi Hasat',
+    '#168b7a',
+    t('Su ürünleri yetiştiriciliği', 'Aquaculture'),
+    t(
+      'Mavi Hasat ile balık çiftliğinizde kafesleri, üretim partilerini, yem tüketimini ve biyokütleyi takip edin.',
+      'Track cages, production batches, feed consumption and biomass at your fish farm with Mavi Hasat.',
+    ),
+  ],
+].map(([name, color, title, desc]) => {
+  const brand = brands.find((b) => b.name === name);
+  if (!brand) throw Error(name);
+  return {
+    ...brand,
+    color,
+    title,
+    desc,
+    src: import.meta.env.BASE_URL + 'images/brands/' + brand.logo,
+  };
+});
+---
+
+<div class="portfolio">
+  <aside hidden aria-label={t('Marka seçimi', 'Choose a brand')}>
+    {profiles.map((b, i) => (
+      <button
+        type="button"
+        aria-label={b.name}
+        aria-controls={'brand-' + i}
+        aria-pressed={i === 0}
+      >
+        <img src={b.src} alt="" />
+        {!b.wordmark && b.name}
+      </button>
+    ))}
+  </aside>
+  <div class="panels-area" aria-live="polite">
+    {profiles.map((b, i) => (
+      <article id={'brand-' + i} aria-label={b.name}>
+        <div class="art">
+          {[0, 1].map(() => (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 180 160"
+              fill="none"
+              stroke="#d5d1cc"
+              stroke-width="1.4"
+            >
+              <path d="M0 10H40L90 60H140M0 30H32L78 76H110M0 114H50L70 94H127M0 138H63L92 109H162" />
+              <g stroke={b.color} stroke-width="2">
+                <path d="M0 92H34L58 68H70" />
+                <circle cx="73" cy="68" r="3" />
+                <circle cx="143" cy="60" r="3" />
+                <circle cx="165" cy="109" r="3" />
+              </g>
+            </svg>
+          ))}
+          <img
+            class:list={{ full: b.wordmark }}
+            src={b.src}
+            alt={b.wordmark ? b.name : ''}
+          />
+          {!b.wordmark && b.name}
+        </div>
+        <div class="copy">
+          <h2>{b.title}</h2>
+          <p>{b.desc}</p>
+        </div>
+        <div class="end">
+          <a href={b.url} target="_blank" rel="noopener noreferrer">
+            {t('Web sitesini ziyaret et', 'Visit website')}　↗
+          </a>
+          <span class="count">
+            <b>{String(i + 1).padStart(2, '0')}</b> /{' '}
+            {String(profiles.length).padStart(2, '0')}
+          </span>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+<script>
+  const menu = document.querySelector<HTMLElement>('.portfolio aside');
+  if (menu) {
+    const buttons = menu.querySelectorAll('button');
+    const cards = document.querySelectorAll<HTMLElement>('.portfolio article');
+    function selectBrand(index: number) {
+      buttons.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', String(i === index));
+        cards[i].hidden = i !== index;
+      });
+    }
+    buttons.forEach((btn, i) =>
+      btn.addEventListener('click', () => {
+        selectBrand(i);
+        if (menu.scrollWidth > menu.clientWidth)
+          menu.scrollLeft = btn.offsetLeft - 10;
+      }),
+    );
+    selectBrand(0);
+    menu.hidden = false;
+  }
+</script>
+
+<style>
+  .portfolio,
+  button,
+  .end,
+  .art {
+    display: flex;
+    align-items: center;
+  }
+  .portfolio {
+    margin-top: 30px;
+    font: 500 15px/1.6 var(--body);
+  }
+  .portfolio [hidden] {
+    display: none;
+  }
+  .portfolio {
+    align-items: stretch;
+    gap: 5%;
+  }
+  aside {
+    width: 30%;
+    display: grid;
+    gap: 5px;
+  }
+  button {
+    cursor: pointer;
+    font: 600 16px var(--body);
+    border: none;
+    background: white;
+    color: inherit;
+    gap: 16px;
+    text-align: left;
+    padding: 14px 18px;
+    border-radius: 7px;
+    min-height: 66px;
+    border: 1px solid #e9e7e5;
+  }
+  button img {
+    width: 37px;
+    height: 36px;
+    object-fit: contain;
+  }
+  button:first-child img {
+    width: 135px;
+    height: 40px;
+  }
+  button:after {
+    content: '→';
+    margin-left: auto;
+    color: #928c87;
+    font: 21px Arial;
+  }
+  button:hover {
+    background: #f7f6f6;
+  }
+  button[aria-pressed='true'] {
+    box-shadow: inset 4px 0 #b01b04;
+    border-color: #c53320;
+  }
+  button[aria-pressed='true']:after {
+    color: #b01b04;
+  }
+  aside {
+    position: relative;
+  }
+  button:focus-visible {
+    outline-offset: -4px;
+  }
+  .panels-area {
+    width: 65%;
+    min-width: 0;
+  }
+  article {
+    min-height: 100%;
+    animation: reveal 0.23s ease-out;
+  }
+  aside[hidden] + .panels-area {
+    width: 100%;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .art svg {
+    height: auto;
+  }
+  .art img:not(.full) {
+    max-width: 15%;
+  }
+  .art {
+    white-space: nowrap;
+  }
+  @media (min-width: 731px) and (max-width: 1160px) {
+    .art svg {
+      max-width: 14%;
+    }
+    .art {
+      font-size: 21px;
+      gap: 12px;
+    }
+  }
+  article {
+    width: 100%;
+    background: white;
+    border: 1px solid #e6e2df;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .art {
+    height: 242px;
+    justify-content: center;
+    position: relative;
+    gap: 20px;
+    isolation: isolate;
+    font-size: 30px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    background:
+      radial-gradient(ellipse, #fff 36%, transparent 80%),
+      radial-gradient(#deddda 1px, transparent 1px) 0 0/16px 16px;
+  }
+  .art img {
+    width: 90px;
+    height: 98px;
+    object-fit: contain;
+  }
+  .art img.full {
+    width: 42%;
+    height: auto;
+  }
+  .art svg {
+    position: absolute;
+    width: 25%;
+    left: 0;
+    z-index: -1;
+  }
+  .art svg:nth-child(2) {
+    left: auto;
+    right: 0;
+    transform: rotate(180deg);
+  }
+  .end {
+    justify-content: space-between;
+    padding: 0 6%;
+    margin: auto 0 30px;
+  }
+  article a {
+    font-size: 14px;
+    color: white;
+    background: #ae1800;
+    border-radius: 5px;
+    padding: 12px 20px;
+  }
+  article a:hover {
+    background: #282727;
+  }
+  h2 {
+    font-size: 36px;
+    margin: 0 0 8px;
+  }
+  p {
+    margin: 0;
+    color: #595655;
+    max-width: 57ch;
+    line-height: 1.7;
+  }
+  .copy {
+    padding: 28px 6% 22px;
+  }
+  .count {
+    font-size: 14px;
+    color: #827970;
+    letter-spacing: 2px;
+  }
+  .count b {
+    color: #282828;
+  }
+  @media (max-width: 920px) {
+    aside {
+      width: 36%;
+    }
+    .panels-area {
+      width: 59%;
+    }
+    .art {
+      font-size: 21px;
+    }
+    .art img {
+      width: 58px;
+    }
+    button {
+      font-size: 14px;
+      gap: 10px;
+    }
+  }
+  @media (max-width: 730px) {
+    .portfolio {
+      display: block;
+    }
+    aside {
+      display: flex;
+      width: 100%;
+      overflow: auto;
+      padding-bottom: 12px;
+      scrollbar-width: thin;
+    }
+    button {
+      white-space: nowrap;
+      min-height: 50px;
+      padding: 8px 12px;
+    }
+    button:after {
+      display: none;
+    }
+    button img {
+      width: 25px;
+      height: 26px;
+    }
+    button:first-child img {
+      width: 100px;
+      height: 30px;
+    }
+    .panels-area {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .art {
+      height: 170px;
+    }
+    .art img.full {
+      width: 54%;
+    }
+    h2 {
+      font-size: 29px;
+    }
+    p {
+      font-size: 14px;
+    }
+    .end {
+      margin-bottom: 20px;
+    }
+    article a {
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+    .copy {
+      padding-top: 22px;
+    }
+  }
+  @media (max-width: 730px) {
+    .art svg {
+      width: 15%;
+    }
+    .art {
+      gap: 10px;
+      font-size: clamp(16px, 4.7vw, 21px);
+    }
+    .art img {
+      width: 13%;
+    }
+    .end a {
+      padding: 11px;
+      font-size: 12px;
+    }
+  }
+</style>
